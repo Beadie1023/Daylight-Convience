@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Recovery sheet</title><style>
+body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 18px;color:#111}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 6px;border-bottom:2px solid #333;padding-bottom:2px}
+.sub{color:#555;margin:0 0 14px}ol,ul{margin:6px 0 6px 22px;padding:0}li{margin:4px 0}
+.box{border:1px solid #333;padding:8px 12px;margin:10px 0;border-radius:6px}.warn{background:#fff4d6}
+.fill{display:inline-block;min-width:230px;border-bottom:1px solid #333}
+code{background:#eee;padding:1px 5px;border-radius:3px;font-size:14px}
+@media print{body{margin:0;font-size:12.5px}h2{break-after:avoid}.box{break-inside:avoid}}
+</style></head><body>
+<h1>Recovery sheet: when something goes wrong</h1><p class="sub">Keep this next to the main PC. Stay calm: sales are saved in two places, and tills can keep selling.</p>
+
+<h2>1. A till says it cannot reach the shop server</h2>
+<ul>
+<li>Keep selling. The till holds the sales and sends them later (yellow bar). <b>Do not close the page.</b></li>
+<li>Check the main PC is on, awake, and that its black server window (or <code>data\server.log</code>) shows no error.</li>
+<li>Check the till is on the shop Wi-Fi or network cable.</li>
+<li>Open <code>http://MAIN-PC-ADDRESS:3000/api/health</code> in the till's browser. If it shows <code>"status":"ok"</code> the server is fine and the problem is the till's network.</li>
+<li>If the main PC restarted, wait one minute: the server starts by itself.</li>
+</ul>
+
+<h2>2. A yellow or red bar will not go away</h2>
+<ul>
+<li><b>Yellow, "waiting to be sent":</b> the server is still unreachable. Fix the connection. Nothing is lost.</li>
+<li><b>Red, "could not be saved by the server":</b> click <b>Show details</b>, write the receipt numbers and reasons down, and call the manager. The paper receipts are the record: do not discard them.</li>
+</ul>
+
+<h2>3. The main PC died or the shop file is damaged</h2>
+<ol>
+<li>Get the PC working (or use another PC with the POS folder and Node.js installed).</li>
+<li>Stop the server: double-click <code>deploy\stop-pos.bat</code>.</li>
+<li>Double-click <code>deploy\restore.bat</code>. It lists the backups on this PC and in the second place. If the PC's disk died, plug in the USB drive or open the second place.</li>
+<li>Choose the newest backup. <code>pos-latest.db</code> is saved after every change, so it is usually the newest of all; the dated files are the daily copies to fall back on. Run <code>deploy\restore.bat "full path to that backup file"</code>. Example: <code>deploy\restore.bat "E:\POS-backups\pos-2026-11-14-210000.db"</code></li>
+<li>It checks the backup, keeps the broken file in a <code>before-restore-...</code> folder (nothing is deleted) and prints what it restored, for example how many items and sales.</li>
+<li>Start the server: restart the PC, or run <code>deploy\start-pos.bat</code>.</li>
+<li>Open a till and look at <b>Sales History</b> and the <b>Drawer</b>. Sales made after the backup (a few seconds if you used <code>pos-latest.db</code>, up to a day if you used a dated copy) are not in it: re-enter them from the paper receipts, or ask the tills to send what they still hold.</li>
+</ol>
+
+<h2>4. Setting up a replacement main PC</h2>
+<p>Do sheet A of the Register setup sheet, then restore the newest backup (step 3). Give it the same fixed address as before so the tills find it.</p>
+
+<h2>5. Checking backups are healthy</h2>
+<ul>
+<li>Every day, glance at the left menu: <b>Server backup ... h ago</b>. Click it to see the newest backup and the second place.</li>
+<li>Red text means: the last backup failed, no backup for over a day, or the second place (USB drive) is missing. Plug the drive in, then click <b>Back up now</b>.</li>
+<li>After you plug in a new USB drive or change <code>backup.json</code>, double-click <code>deploy\test-backup.bat</code>. Every place must say <b>OK</b>.</li>
+<li>Once a month, practise: ask the helper to restore the newest backup on a spare PC and check the sales look right. A backup nobody has tested is a guess.</li>
+</ul>
+
+<div class="box"><b>Useful files (main PC, folder <code>C:\POS\data</code>)</b><br><code>pos.db</code> the shop's data &middot; <code>backups\</code> daily copies and <code>pos-latest.db</code> (saved after every change) &middot; <code>server.log</code> what the server printed &middot; <code>backup.json</code> second backup place</div>
+<p>Helper's name and phone: <span class="fill">&nbsp;</span></p></body></html>

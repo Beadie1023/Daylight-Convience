@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Register setup sheet</title><style>
+body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 18px;color:#111}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 6px;border-bottom:2px solid #333;padding-bottom:2px}
+.sub{color:#555;margin:0 0 14px}ol,ul{margin:6px 0 6px 22px;padding:0}li{margin:4px 0}
+.box{border:1px solid #333;padding:8px 12px;margin:10px 0;border-radius:6px}.warn{background:#fff4d6}
+.fill{display:inline-block;min-width:230px;border-bottom:1px solid #333}
+code{background:#eee;padding:1px 5px;border-radius:3px;font-size:14px}
+@media print{body{margin:0;font-size:12.5px}h2{break-after:avoid}.box{break-inside:avoid}}
+</style></head><body>
+<h1>Register setup sheet</h1><p class="sub">One copy per till. Tick each step when it is done.</p>
+<p>Register name (never reused on another till): <span class="fill">&nbsp;</span> &nbsp; Date set up: <span class="fill" style="min-width:120px">&nbsp;</span></p>
+
+<h2>A. The main PC (once only)</h2>
+<ol>
+<li>&#9744; Install Node.js (LTS) from nodejs.org. Tick "Add to PATH".</li>
+<li>&#9744; Unzip the POS folder to <code>C:\POS</code>.</li>
+<li>&#9744; Right-click <code>deploy\install-autostart.bat</code> and choose <b>Run as administrator</b>. It starts the server whenever the PC turns on, opens the network door (port 3000) and stops the PC sleeping.</li>
+<li>&#9744; Make sure the PC's network is set to <b>Private</b> (Windows Settings, Network and Internet, Network profile type).</li>
+<li>&#9744; Open <code>http://localhost:3000</code> on the main PC. The till should appear.</li>
+<li>&#9744; Double-click <code>deploy\show-address.bat</code> and write the address here: <span class="fill">&nbsp;</span></li>
+<li>&#9744; Ask whoever looks after the router to give the main PC a <b>fixed address</b>, so that number never changes.</li>
+<li>&#9744; Copy <code>data\backup.json.example</code> to <code>data\backup.json</code> and change <code>secondDir</code> to a USB drive or second disk. Restart the server. This is the second copy of every backup.</li>
+</ol>
+
+<h2>B. Each till</h2>
+<ol>
+<li>&#9744; Plug in the receipt printer and cash drawer.</li>
+<li>&#9744; Open Chrome or Edge and type the address from step A6, ending in <code>/?useServer=1</code>. Save it as a bookmark.</li>
+<li>&#9744; <b>Settings</b>, then <b>Register ID</b>: type this till's own name (for example <code>REG-02</code>). Save. Two tills must never share a name.</li>
+<li>&#9744; <b>Settings</b>, then <b>Cash drawer</b>: choose how the drawer opens and press the test button. The drawer should pop.</li>
+<li>&#9744; Print a test receipt. The shop name, address and VAT number should be right.</li>
+<li>&#9744; Sign in, then open <b>Drawer</b> and count in the starting cash.</li>
+<li>&#9744; Ring up one cheap item for cash and print the receipt. Then ask a manager to void it (<b>Sales History</b>).</li>
+<li>&#9744; Close the drawer and check the receipt of the count prints.</li>
+</ol>
+
+<h2>C. Check the safety net</h2>
+<ol>
+<li>&#9744; At the bottom of the left menu it says <b>Server backup ... h ago</b>, not a red warning. Click it to see details.</li>
+<li>&#9744; Pull this till's network cable (or switch off Wi-Fi), ring up a cash sale. It should still complete, with a yellow bar "sale saved on this till, waiting to be sent". Reconnect: the bar disappears within 15 seconds and the sale shows in Sales History.</li>
+</ol>
+
+<div class="box warn"><b>Offline rules.</b> While a till cannot reach the main PC it can still sell for cash or card. It cannot do returns, voids, layaways or quotes. It has about 20 spare receipt numbers: when they run out it stops selling and says so. <b>Do not close the page or the browser</b> while sales are waiting.</div>
+<p>Set up by: <span class="fill">&nbsp;</span> &nbsp; Checked by: <span class="fill">&nbsp;</span></p></body></html>

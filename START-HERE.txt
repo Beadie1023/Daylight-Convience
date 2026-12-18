@@ -1,0 +1,73 @@
+QUICK INSTALL FOR A NEW STORE
+  Double-click INSTALL-STORE.bat. Choose 1 on the main computer, 2 on each extra register.
+  It does everything in one go with no restarts. The notes below are for the older trial setup (SETUP.bat).
+
+SHOP POS - TRYING IT ON TWO COMPUTERS
+=====================================
+
+You need two computers on the same Wi-Fi or network.
+
+  MAIN computer  = keeps the shop's data and runs the server (also works as a till).
+  EXTRA till     = just opens the till in a window. Nothing is installed on it.
+
+Everything below uses FAKE demo data. Do not type real customers or real money into it yet.
+
+
+ON THE MAIN COMPUTER (once)
+---------------------------
+1. Double-click  SETUP.bat  and choose  1.
+2. If it says Node.js is missing, let it install it (or install it from nodejs.org,
+   the LTS version), close the window, and double-click SETUP.bat again.
+3. Windows asks for permission once (to let the other computer connect). Click Yes.
+   In the new window that opens, choose 1 again if it asks.
+4. It asks which FAKE demo shop to load: type 1 for a grocery store, 2 for food products,
+   3 for a kitchen store, 4 for a hardware shop, or N for an empty shop. (Pressing Enter
+   loads the grocery store.) To switch to a different demo later, double-click LOAD-DEMO.bat.
+5. Two windows open: the POS Server window (leave it open!) and the till.
+   You also now have two shortcuts on the desktop: POS Server and POS Till.
+6. At the end it shows the addresses for the other computers and saves them in the deploy folder.
+   Copy the folder to the extra tills AFTER this step, so they can show the addresses as a list.
+
+To use it later: double-click POS Server first, wait about 5 seconds, then POS Till.
+
+
+ON THE EXTRA TILL (once)
+------------------------
+1. Copy this whole folder to the other computer (for example on a USB drive).
+2. Double-click  SETUP.bat  and choose  2.
+3. Pick the address from the list (it marks the one that ANSWERS), or type M to type one yourself.
+   Type 2 when it asks which till this is (3 for the third till, and so on).
+4. It checks the connection and makes a POS Till shortcut on the desktop with the POS icon.
+   The icon is saved on the computer, so it stays even if the USB drive is removed.
+
+
+IMPORTANT
+---------
+* Each computer must have its OWN till number (REG-01 for the main one, REG-02 for
+  the second). The setup does this for you. If two computers share a number they
+  share one cash drawer and one set of receipt numbers.
+* The first time, open Settings on the main computer and fill in the shop details
+  (the setup screen may appear by itself).
+* The main computer must be on, and its POS Server window open, for any till to work.
+* Open the cash drawer (Drawer screen) on each till before selling.
+* Sign-in is off by default. To use staff PINs: Settings, add staff, then tick
+  "Require staff to sign in".
+
+
+IF A TILL CANNOT CONNECT
+------------------------
+* Is the POS Server window open on the main computer?
+* Are both computers on the same Wi-Fi or network?
+* On the main computer: Windows Settings, Network and Internet, click your network,
+  set Network profile type to Private.
+* Try the other address that SETUP.bat shows (option 3 on the main computer).
+
+
+STOPPING AND REMOVING
+---------------------
+* Stop: close the POS Server window on the main computer.
+* Remove the shortcuts: run deploy\remove-trial-shortcuts.bat.
+* The data lives in the folder  data  next to SETUP.bat. Copy that folder to keep it.
+* For permanent use, put this folder somewhere like C:\POS (not on the Desktop or in
+  OneDrive), and run deploy\install-autostart.bat as Administrator so the server
+  starts by itself when the main computer turns on.

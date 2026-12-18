@@ -1,0 +1,11 @@
+SHOP POS - SERVER INFORMATION
+
+This is the MAIN computer. Its till is REG-01.
+Other registers connect to one of these addresses (port 3000):
+    http://192.168.0.74:3000
+    http://DESKTOP-A:3000
+
+To set up another register: copy this whole C:\POS folder to it (USB stick),
+double-click INSTALL-STORE.bat there and choose 2. It finds this PC by itself.
+Tip: ask whoever looks after the router to reserve the first address for this PC.
+Check on the server any time: deploy\check-autostart.bat (right-click, Run as administrator).
